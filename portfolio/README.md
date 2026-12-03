@@ -87,3 +87,8 @@ can be uploaded to a public Supabase Storage bucket; only admins can upload or
 remove files, and uploads are limited to verified image formats up to 5 MB.
 No service-role key is needed by the app. For deployment, add the same two
 environment variables to the hosting provider's protected environment settings.
+
+
+## Microsoft Clarity
+
+Set `NEXT_PUBLIC_CLARITY_PROJECT_ID` in .env.local and in your hosting provider's environment settings to enable Clarity. The tracking script loads after the page becomes interactive and is omitted when the variable is empty. Restart the local server or redeploy after changing the variable.
