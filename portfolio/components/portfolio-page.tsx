@@ -5,6 +5,7 @@ import { Icon } from "@/components/icon";
 import { ProjectCard } from "@/components/project-card";
 import { SectionReveal } from "@/components/section-reveal";
 import { ExperienceSection } from "@/components/experience-section";
+import { ResumeSection } from "@/components/resume-section";
 import { SiteSidebar } from "@/components/site-sidebar";
 import type { PortfolioContent } from "@/lib/portfolio-content";
 
@@ -85,6 +86,7 @@ export function PortfolioPage({ content }: { content: PortfolioContent }) {
         </section>
 
         <ExperienceSection experience={content.experience} />
+        <ResumeSection experience={content.experience} projects={content.projects} />
 
         <section className="skills-section page-section" id="skills">
           <SectionReveal className="skills-section-copy">

@@ -27,7 +27,9 @@ npm run build
 Update the sample projects, skills, and experience entries in `lib/portfolio.ts`
 with your own content. Company logos are stored in `public/experience/`.
 Contact details and service descriptions are also configured in
-`lib/portfolio.ts`. Visitors can email or call directly from the contact section.
+`lib/portfolio.ts`. The homepage includes an on-page career dossier with a
+print-to-PDF option and the original CV at `public/resume/Ahmed-Ali-CV.pdf`.
+Visitors can email or call directly from the contact section.
 The Blog navigation opens the public text-only blog at `/blog`. Publish articles
 from the Blogs section in the admin dashboard; each post has a title,
 description, SEO tags, a dedicated page, and generated structured metadata.

@@ -39,6 +39,7 @@ export const navigation = [
   { label: "Home", href: "#home", icon: "home" },
   { label: "Work", href: "#work", icon: "work" },
   { label: "Experience", href: "#experience", icon: "experience" },
+  { label: "Resume", href: "#resume", icon: "resume" },
   { label: "Skills", href: "#skills", icon: "skills" },
   { label: "Services", href: "#services", icon: "services" },
   { label: "About", href: "#about", icon: "about" },

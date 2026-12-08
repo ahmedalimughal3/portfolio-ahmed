@@ -6,6 +6,7 @@ type IconName =
   | "skills"
   | "about"
   | "experience"
+  | "resume"
   | "services"
   | "blog"
   | "calendar"
@@ -47,6 +48,12 @@ const paths: Record<IconName, ReactNode> = {
     <>
       <rect x="3" y="7" width="18" height="13" rx="2.5" />
       <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2" />
+    </>
+  ),
+  resume: (
+    <>
+      <path d="M7 3h7l4 4v14H7z" />
+      <path d="M14 3v5h5M10 12h5M10 16h5" />
     </>
   ),
   services: (
