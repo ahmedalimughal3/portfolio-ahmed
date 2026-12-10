@@ -759,6 +759,217 @@ a:focus-visible {
   gap: 18px;
 }
 
+/* Curved project showcase */
+.project-carousel {
+  width: 100%;
+  min-width: 0;
+}
+
+.project-carousel-stage {
+  position: relative;
+  height: clamp(390px, 38vw, 510px);
+  overflow: hidden;
+  border: 1px solid #e3e5e0;
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.72), rgba(243,244,240,.42)),
+    var(--paper);
+  perspective: 1100px;
+  perspective-origin: 50% 48%;
+  cursor: grab;
+  touch-action: pan-y;
+  outline: none;
+  isolation: isolate;
+}
+
+.project-carousel-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.project-carousel-stage:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+
+.curved-project-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(330px, 32vw, 430px);
+  margin-left: calc(clamp(330px, 32vw, 430px) / -2);
+  margin-top: -210px;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  transition: filter 180ms ease;
+  filter: saturate(.88);
+}
+
+.curved-project-card .project-card {
+  height: 420px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #f9faf7;
+  box-shadow: 0 16px 38px rgba(24,28,31,.10);
+  transition: box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.curved-project-card.is-centered {
+  filter: saturate(1);
+}
+
+.curved-project-card.is-centered .project-card {
+  border-color: #d8dad5;
+  box-shadow: 0 22px 48px rgba(24,28,31,.15);
+}
+
+.curved-project-card .project-preview {
+  height: 218px;
+}
+
+.curved-project-card .preview-window {
+  width: 82%;
+  min-width: 0;
+}
+
+.curved-project-card .project-card-content {
+  padding: 16px 4px 4px;
+}
+
+.curved-project-card .project-title-row h3 {
+  font-size: 21px;
+}
+
+.curved-project-card .project-card-content > p {
+  min-height: 44px;
+  font-size: 10px;
+}
+
+.project-carousel-footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 82px;
+  padding: 15px 2px 0;
+}
+
+.project-carousel-counter {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  color: #9a9fa2;
+  font-family: "Courier New", monospace;
+  font-size: 9px;
+}
+
+.project-carousel-counter strong {
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.project-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.project-carousel-arrow {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid #ccd0ca;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.project-carousel-arrow:hover {
+  background: var(--ink);
+  color: #fff;
+  transform: scale(1.04);
+}
+
+.project-carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 3px;
+}
+
+.project-carousel-dots button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #bcc1ba;
+  cursor: pointer;
+  transition: width 180ms ease, background 180ms ease;
+}
+
+.project-carousel-dots button.is-active {
+  width: 22px;
+  background: var(--ink);
+}
+
+.project-carousel-current {
+  justify-self: end;
+  margin: 0;
+  color: #7c8285;
+  font-size: 10px;
+}
+
+.project-carousel-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 1050px) {
+  .curved-project-card {
+    width: clamp(320px, 42vw, 390px);
+    margin-left: calc(clamp(320px, 42vw, 390px) / -2);
+  }
+  .project-carousel-stage {
+    height: 460px;
+  }
+}
+
+@media (max-width: 760px) {
+  .project-carousel-stage {
+    height: 430px;
+  }
+  .curved-project-card {
+    width: min(78vw, 330px);
+    margin-left: calc(min(78vw, 330px) / -2);
+    margin-top: -205px;
+  }
+  .curved-project-card .project-card {
+    height: 410px;
+  }
+  .curved-project-card .project-preview {
+    height: 205px;
+  }
+  .project-carousel-footer {
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+  }
+  .project-carousel-controls {
+    justify-self: end;
+  }
+  .project-carousel-current {
+    display: none;
+  }
+}
+
 .project-card {
   min-width: 0;
   padding: 11px;

@@ -2,11 +2,11 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { Icon } from "@/components/icon";
-import { ProjectCard } from "@/components/project-card";
 import { SectionReveal } from "@/components/section-reveal";
 import { ExperienceSection } from "@/components/experience-section";
 import { ResumeSection } from "@/components/resume-section";
 import { SiteSidebar } from "@/components/site-sidebar";
+import { ProjectCarousel } from "@/components/project-carousel";
 import type { PortfolioContent } from "@/lib/portfolio-content";
 
 export function PortfolioPage({ content }: { content: PortfolioContent }) {
@@ -71,17 +71,13 @@ export function PortfolioPage({ content }: { content: PortfolioContent }) {
           <SectionReveal className="section-heading">
             <div>
               <span className="section-kicker">01 / SELECTED WORK</span>
-              <h2>Things I&apos;ve built<span>.</span></h2>
+              <h2>Projects I&apos;ve Built<span>.</span></h2>
             </div>
-            <p>A few ideas brought to life — made with care, curiosity, and a healthy obsession with the details.</p>
+            <p>A collection of digital experiences, products, and solutions I&apos;ve designed and developed.</p>
           </SectionReveal>
-          <div className="project-grid">
-            {projects.map((project, index) => (
-              <SectionReveal key={project.name} delay={index * 0.1}>
-                <ProjectCard project={project} />
-              </SectionReveal>
-            ))}
-          </div>
+          <SectionReveal>
+            <ProjectCarousel projects={projects} />
+          </SectionReveal>
           <div className="work-footnote"><span>MORE IN THE WORKS</span><span>ALWAYS BUILDING SOMETHING NEW ↗</span></div>
         </section>
 
