@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Inter, Space_Grotesk } from "next/font/google";
 import { siteUrl } from "@/lib/site-metadata";
 import "./globals.css";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -20,7 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body>
         {children}
         {clarityProjectId ? (
